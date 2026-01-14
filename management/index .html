@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style .css">
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body>
+     <header class="header">
+        <div class="logo">
+            <i class="fas fa-hospital"></i>
+            <h1>CLINIC PRO</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#home" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#login" class="nav-link" data-page="login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                <li><a href="#billing" class="nav-link" data-page="billing"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+                <li class="settings-dropdown">
+                    <a href="#settings" class="nav-link" data-page="settings">
+                        <i class="fas fa-cog"></i> Settings <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#admin" data-page="admin"><i class="fas fa-user-shield"></i> Admin User</a></li>
+                        <li><a href="#dashboard" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#doctors" data-page="doctors"><i class="fas fa-user-md"></i> Doctors</a></li>
+                        <li><a href="#consultation" data-page="consultation"><i class="fas fa-stethoscope"></i> Consultation</a></li>
+                        <li><a href="#labs" data-page="labs"><i class="fas fa-flask"></i> Labs</a></li>
+                        <li><a href="#billing" data-page="billing"><i class="fas fa-file-invoice"></i> Billing</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="dashboard-overview">
+                <h2>Welcome to CLINIC PRO</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Total Patients</h3>
+                        <p class="stat-number" id="totalPatients">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-md"></i>
+                        <h3>Active Consultants</h3>
+                        <p class="stat-number" id="activeConsultants">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>New Appointments</h3>
+                        <p class="stat-number" id="newAppointments">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Today's Consultations</h3>
+                        <p class="stat-number" id="todayConsultations">0</p>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="showPage('patients')">
+                            <i class="fas fa-user-plus"></i> Add Patient
+                        </button>
+                        <button class="btn btn-secondary" onclick="showPage('appointments')">
+                            <i class="fas fa-calendar-plus"></i> Schedule Appointment
+                        </button>
+                        <button class="btn btn-info" onclick="showPage('consultation')">
+                            <i class="fas fa-stethoscope"></i> Start Consultation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login" class="page">
+            <div class="login-container">
+                <h2>Login to CLINIC PRO</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Billing Page -->
+        <section id="billing" class="page">
+            <h2>Billing Management</h2>
+            <div class="billing-container">
+                <div class="billing-actions">
+                    <button class="btn btn-primary" onclick="generateNewBill()">
+                        <i class="fas fa-plus"></i> New Bill
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewBills()">
+                        <i class="fas fa-list"></i> View All Bills
+                    </button>
+                </div>
+                <div id="billingContent" class="billing-content">
+                    <!-- Billing content will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Pages -->
+        <section id="settings" class="page">
+            <h2>Settings</h2>
+            <div class="settings-container">
+                <div class="settings-nav">
+                    <button class="settings-btn active" data-settings="general">General</button>
+                    <button class="settings-btn" data-settings="users">User Management</button>
+                    <button class="settings-btn" data-settings="system">System</button>
+                </div>
+                <div id="settingsContent" class="settings-content">
+                    <!-- Settings content will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin User Page -->
+        <section id="admin" class="page">
+            <h2>Admin User Management</h2>
+            <div class="admin-container">
+                <div class="admin-actions">
+                    <button class="btn btn-primary" onclick="addNewAdmin()">
+                        <i class="fas fa-user-plus"></i> Add Admin
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewAdmins()">
+                        <i class="fas fa-users"></i> View Admins
+                    </button>
+                </div>
+                <div id="adminContent" class="admin-content">
+                    <!-- Admin content will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page">
+            <h2>Dashboard</h2>
+            <div class="dashboard-container">
+                <div class="dashboard-stats">
+                    <div class="chart-container">
+                        <h3>Patient Statistics</h3>
+                        <canvas id="patientChart"></canvas>
+                    </div>
+                    <div class="recent-activities">
+                        <h3>Recent Activities</h3>
+                        <ul id="recentActivities">
+                            <!-- Activities will be dynamically loaded here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors Page -->
+        <section id="doctors" class="page">
+            <h2>Doctors Management</h2>
+            <div class="doctors-container">
+                <div class="doctors-actions">
+                    <button class="btn btn-primary" onclick="addNewDoctor()">
+                        <i class="fas fa-user-md"></i> Add Doctor
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewDoctors()">
+                        <i class="fas fa-list"></i> View Doctors
+                    </button>
+                </div>
+                <div id="doctorsContent" class="doctors-content">
+                    <!-- Doctors content will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultation Page -->
+        <section id="consultation" class="page">
+            <h2>Consultation Management</h2>
+            <div class="consultation-container">
+                <div class="consultation-actions">
+                    <button class="btn btn-primary" onclick="startNewConsultation()">
+                        <i class="fas fa-stethoscope"></i> Start Consultation
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewConsultations()">
+                        <i class="fas fa-history"></i> View History
+                    </button>
+                </div>
+                <div id="consultationContent" class="consultation-content">
+                    <!-- Consultation content will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Labs Page -->
+        <section id="labs" class="page">
+            <h2>Laboratory Management</h2>
+            <div class="labs-container">
+                <div class="labs-actions">
+                    <button class="btn btn-primary" onclick="orderLabTest()">
+                        <i class="fas fa-flask"></i> Order Lab Test
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewLabResults()">
+                        <i class="fas fa-clipboard-list"></i> View Results
+                    </button>
+                </div>
+                <div id="labsContent" class="labs-content">
+                    <!-- Labs content will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Patients Page (Hidden by default) -->
+        <section id="patients" class="page">
+            <h2>Patient Management</h2>
+            <div class="patients-container">
+                <div class="patients-actions">
+                    <button class="btn btn-primary" onclick="addNewPatient()">
+                        <i class="fas fa-user-plus"></i> Add Patient
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewPatients()">
+                        <i class="fas fa-users"></i> View Patients
+                    </button>
+                </div>
+                <div id="patientsContent" class="patients-content">
+                    <!-- Patients content will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments Page (Hidden by default) -->
+        <section id="appointments" class="page">
+            <h2>Appointment Management</h2>
+            <div class="appointments-container">
+                <div class="appointments-actions">
+                    <button class="btn btn-primary" onclick="scheduleNewAppointment()">
+                        <i class="fas fa-calendar-plus"></i> Schedule Appointment
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewAppointments()">
+                        <i class="fas fa-calendar-alt"></i> View Appointments
+                    </button>
+                </div>
+                <div id="appointmentsContent" class="appointments-content">
+                    <!-- Appointments content will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CLINIC PRO</h3>
+                <p>Your trusted partner in healthcare management. Providing comprehensive solutions for modern medical facilities.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#dashboard" onclick="showPage('dashboard')">Dashboard</a></li>
+                    <li><a href="#patients" onclick="showPage('patients')">Patients</a></li>
+                    <li><a href="#doctors" onclick="showPage('doctors')">Doctors</a></li>
+                    <li><a href="#appointments" onclick="showPage('appointments')">Appointments</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#consultation" onclick="showPage('consultation')">Consultations</a></li>
+                    <li><a href="#labs" onclick="showPage('labs')">Laboratory</a></li>
+                    <li><a href="#billing" onclick="showPage('billing')">Billing</a></li>
+                    <li><a href="#admin" onclick="showPage('admin')">Admin Panel</a></li>
+                    <li><a href="#settings" onclick="showPage('settings')">Settings</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Healthcare Ave, Buea Town</p>
+                    <p><i class="fas fa-phone"></i> +237 672223708</p>
+                    <p><i class="fas fa-envelope"></i> info@clinicpro.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 8AM-8PM, Sat-Sun: 9AM-5PM</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p>&copy; 2026 CLINIC PRO. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" onclick="showPrivacyPolicy()">Privacy Policy</a>
+                    <a href="#" onclick="showTermsOfService()">Terms of Service</a>
+                    <a href="#" onclick="showSupport()">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for forms -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
